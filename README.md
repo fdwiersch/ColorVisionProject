@@ -15,6 +15,11 @@ if only comparing two colors the program provides their difference in luminosity
 if comparing more than two colors the program will provide the user the two colors in their palette who based on luminosity are the closest in value
 --> this allows the user to tweak their closest colors in hopes of having wide enough differences between all the colors in their palette
 
+version 3.0 Updates
+
+implementation of the class Color whose describes a color and its attributes of luminosity as well as two types of methods of describing a colors value (hex and rgb) to each be used in the program
+with member functions allocated to delaing with class color the program becomes a more seamless dealing with a users inputs having teh ability to compile all variables to the one varibale type class Color
+
 ## Developer
 
 Fiona Wiersch

@@ -1,13 +1,17 @@
 #include <iostream>
 #include <fstream>
 #include <vector>
+
+#include "color.h"
+#include "color.h"
+
 using namespace std;
 
 bool play = true;
 bool isValidHex(string);
 string hex1; string hex2; 
-float luminosityCompare(string, string);
-void lumlosers(vector<string>);
+float luminosityCompare(float, float);
+void lumlosers(vector<Color>);
 vector<string> hexToRGB(string);
 void formatRGB(string&);
 string writeRGB(vector<string>);
@@ -16,8 +20,8 @@ float luminosity(string);
 
 int main() {
     ofstream writer("colors.txt");
-    string line;
-    vector<string> palette;
+    //string line;
+    vector<Color> palette;
     string input = "";
     while (play==true) {
         //writer.open("colors.txt", ios::out); //open to write in
@@ -28,12 +32,16 @@ int main() {
                 cout << "input hex #RRGGBB (type 'done' once all colors are inputed): ";
                 getline(cin, input);
                 if (isValidHex(input)) {
-                    palette.push_back(input);
+                  Color tempcolor;
+                  tempcolor.Color::setHex(input);
+                  tempcolor.Color::setRGB();
+                  palette.push_back(tempcolor);
                 } 
             }
-            //cout << palette.size() << endl;
+            
+    
             for (int i = 0; i<(int)palette.size(); i++) {
-                writer << "Hex: " << palette[i] << " | RGB: " << writeRGB(hexToRGB(palette[i])) << " | lum: " << luminosity(palette[i]);
+                writer << "Hex: " << palette[i].getHex() << " | RGB: " << palette[i].writeRGB() << " | lum: " << palette[i].getLum();
                 if (i<((int)palette.size()-1)) { //solve for the extra blank line
                     writer << endl;
                 }
@@ -46,13 +54,13 @@ int main() {
             if ( palette.size()>2) {
                 cout << "comparing..." << endl;
                 for (int i = 0; i<(int)palette.size(); i++) {
-                cout << palette[i] << endl;
+                cout << palette[i].Color::getHex() << endl;
                 }
                 //find losers
                 lumlosers(palette);
             } else {
-                cout << "comparing " << palette[0] << " and " << palette[1] << endl;
-                cout << "luminosity difference: " << luminosityCompare(palette[0], palette[1]) << endl;
+                cout << "comparing " << palette[0].Color::getHex() << " and " << palette[1].Color::getHex() << "..." << endl;
+                cout << "luminosity difference: " << luminosityCompare(palette[0].Color::getLum(), palette[1].Color::getLum()) << endl;
             }
             cout << "differences lower than 2-3% are generally considered undetectable.";
         } else {
